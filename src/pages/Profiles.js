@@ -239,7 +239,7 @@ const Profiles = () => {
         `}
       </style>
       <div style={{ minHeight: '100vh', background: 'linear-gradient(135deg, #e8f5e8 0%, #f0f9f0 100%)' }}>
-        <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '24px' }}>
+        <div style={{ maxWidth: '1200px', margin: '0 auto', padding: window.innerWidth <= 768 ? '12px' : '24px' }}>
           {/* Table with built-in features */}
           <Card>
             <div style={{ marginBottom: '16px' }}>
@@ -268,6 +268,7 @@ const Profiles = () => {
               columns={columns}
               dataSource={profiles}
               rowKey="id"
+              scroll={{ x: 800 }}
               pagination={{
                 showSizeChanger: true,
                 showQuickJumper: true,
@@ -278,8 +279,8 @@ const Profiles = () => {
 
           {/* Enterprise Profile Modal */}
           {selectedProfile && (
-            <div style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, background: 'rgba(0,0,0,0.6)', zIndex: 1000, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '16px' }}>
-              <div style={{ background: 'white', borderRadius: '24px', maxWidth: '1400px', width: '100%', height: '95vh', overflow: 'hidden', boxShadow: '0 30px 60px rgba(0,0,0,0.15)' }}>
+            <div style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, background: 'rgba(0,0,0,0.6)', zIndex: 1000, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: window.innerWidth <= 768 ? '8px' : '16px' }}>
+              <div style={{ background: 'white', borderRadius: window.innerWidth <= 768 ? '12px' : '24px', maxWidth: window.innerWidth <= 768 ? '100%' : '1400px', width: '100%', height: window.innerWidth <= 768 ? '100vh' : '95vh', overflow: 'hidden', boxShadow: '0 30px 60px rgba(0,0,0,0.15)' }}>
                 {/* Modal Header */}
                 <div style={{ background: 'linear-gradient(135deg, #1a3d1f 0%, #2d5a32 100%)', padding: '24px 32px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
@@ -315,9 +316,9 @@ const Profiles = () => {
                 </div>
 
                 {/* Modal Body */}
-                <div style={{ display: 'flex', height: 'calc(95vh - 120px)' }}>
+                <div style={{ display: window.innerWidth <= 768 ? 'block' : 'flex', height: window.innerWidth <= 768 ? 'calc(100vh - 120px)' : 'calc(95vh - 120px)', overflowY: window.innerWidth <= 768 ? 'scroll' : 'hidden' }}>
                   {/* Left Side - User Images */}
-                  <div style={{ width: '50%', background: '#f8f9fa', position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                  <div style={{ width: window.innerWidth <= 768 ? '100%' : '50%', background: '#f8f9fa', position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: window.innerWidth <= 768 ? '50vh' : 'auto' }}>
                     <div style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '20px' }}>
                       <div 
                         style={{ 
@@ -507,7 +508,7 @@ const Profiles = () => {
                   </div>
 
                   {/* Right Side - Bio Data Image */}
-                  <div style={{ width: '50%', background: '#f1f3f4', position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                  <div style={{ width: window.innerWidth <= 768 ? '100%' : '50%', background: '#f1f3f4', position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: window.innerWidth <= 768 ? '50vh' : 'auto' }}>
                     <div style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '20px' }}>
                       <div 
                         style={{

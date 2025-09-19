@@ -178,29 +178,31 @@ const Navbar = () => {
                 Home
               </Link>
               <Link 
-                to="/search" 
-                className="block py-3 px-4 font-medium text-gray-700 hover:text-green-600 hover:bg-green-50 rounded-lg transition-all duration-300"
+                to="/profiles" 
+                className={`block py-3 px-4 font-medium transition-all duration-300 rounded-lg ${
+                  isActive('/profiles') ? 'text-green-600 bg-green-50' : 'text-gray-700 hover:text-green-600 hover:bg-green-50'
+                }`}
                 style={{textDecoration: 'none'}}
                 onClick={() => setIsOpen(false)}
               >
-                Browse Profiles
+                Profiles
               </Link>
-              <Link 
+              {/* <Link 
                 to="/success-stories" 
                 className="block py-3 px-4 font-medium text-gray-700 hover:text-green-600 hover:bg-green-50 rounded-lg transition-all duration-300"
                 style={{textDecoration: 'none'}}
                 onClick={() => setIsOpen(false)}
               >
                 Success Stories
-              </Link>
-              <Link 
+              </Link> */}
+              {/* <Link 
                 to="/membership" 
                 className="block py-3 px-4 font-medium text-gray-700 hover:text-green-600 hover:bg-green-50 rounded-lg transition-all duration-300"
                 style={{textDecoration: 'none'}}
                 onClick={() => setIsOpen(false)}
               >
                 Membership
-              </Link>
+              </Link> */}
               <div className="border-t border-gray-200 pt-4 mt-4">
                 <Link 
                   to="/login" 
